@@ -10,7 +10,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { id } = await params;
   const body = await req.json();
 
-  const { full_name, ic_number, phone, monthly_salary, epf_number, employment_date, status } = body;
+  const {
+    full_name, ic_number, phone, monthly_salary, epf_number, employment_date, status,
+    bank_account_number, bank_name, emergency_contact_name, emergency_contact_phone,
+  } = body;
 
   const { error } = await supabase
     .from("drivers")
@@ -22,6 +25,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       epf_number: epf_number || null,
       employment_date: employment_date || null,
       status,
+      bank_account_number: bank_account_number || null,
+      bank_name: bank_name || null,
+      emergency_contact_name: emergency_contact_name || null,
+      emergency_contact_phone: emergency_contact_phone || null,
     })
     .eq("id", id);
 

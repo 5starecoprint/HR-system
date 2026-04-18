@@ -28,6 +28,10 @@ export default function AddDriverDialog() {
     employment_date: "",
     email: "",
     password: "",
+    bank_account_number: "",
+    bank_name: "",
+    emergency_contact_name: "",
+    emergency_contact_phone: "",
   });
 
   function update(field: string, value: string) {
@@ -54,6 +58,8 @@ export default function AddDriverDialog() {
       setForm({
         full_name: "", ic_number: "", phone: "", monthly_salary: "",
         epf_number: "", employment_date: "", email: "", password: "",
+        bank_account_number: "", bank_name: "",
+        emergency_contact_name: "", emergency_contact_phone: "",
       });
       router.refresh();
     }
@@ -66,7 +72,7 @@ export default function AddDriverDialog() {
         <Plus className="w-4 h-4" /> Add Driver
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Add New Driver</DialogTitle>
         </DialogHeader>
@@ -96,6 +102,31 @@ export default function AddDriverDialog() {
               <Label>Employment Date</Label>
               <Input type="date" value={form.employment_date} onChange={(e) => update("employment_date", e.target.value)} />
             </div>
+
+            <div className="col-span-2 border-t pt-3">
+              <p className="text-xs font-medium text-slate-700 mb-2">Bank Details</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label>Bank Name</Label>
+              <Input value={form.bank_name} onChange={(e) => update("bank_name", e.target.value)} placeholder="Maybank" />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Account Number</Label>
+              <Input value={form.bank_account_number} onChange={(e) => update("bank_account_number", e.target.value)} placeholder="1234567890" />
+            </div>
+
+            <div className="col-span-2 border-t pt-3">
+              <p className="text-xs font-medium text-slate-700 mb-2">Emergency Contact</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label>Name</Label>
+              <Input value={form.emergency_contact_name} onChange={(e) => update("emergency_contact_name", e.target.value)} placeholder="Siti binti Ahmad" />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Phone</Label>
+              <Input value={form.emergency_contact_phone} onChange={(e) => update("emergency_contact_phone", e.target.value)} placeholder="012-3456789" />
+            </div>
+
             <div className="col-span-2 border-t pt-3">
               <p className="text-xs text-slate-500 mb-3">Login credentials for driver app</p>
             </div>

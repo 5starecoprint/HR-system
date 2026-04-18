@@ -15,6 +15,10 @@ export interface Driver {
   employment_date: string | null;
   status: DriverStatus;
   user_id: string | null;
+  bank_account_number: string | null;
+  bank_name: string | null;
+  emergency_contact_name: string | null;
+  emergency_contact_phone: string | null;
   created_at: string;
 }
 
@@ -87,6 +91,10 @@ export type Database = {
           employment_date?: string | null;
           status?: DriverStatus;
           user_id?: string | null;
+          bank_account_number?: string | null;
+          bank_name?: string | null;
+          emergency_contact_name?: string | null;
+          emergency_contact_phone?: string | null;
           created_at?: string;
         };
         Update: Partial<Omit<Driver, "id">>;
